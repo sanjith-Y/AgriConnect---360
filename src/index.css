@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-800 min-h-screen overflow-x-hidden antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl shadow-soft transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply bg-white/90 shadow-hover;
+  }
+  
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm cursor-pointer transition-all duration-300 border-none no-underline;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary-light;
+  }
+  .btn-outline {
+    @apply bg-transparent border border-primary text-primary hover:bg-primary/5;
+  }
+  
+  .has-glow {
+    @apply relative;
+  }
+  .has-glow::after {
+    content: '';
+    @apply absolute inset-0 rounded-lg shadow-glow opacity-0 transition-opacity duration-300;
+  }
+  .has-glow:hover::after {
+    @apply opacity-100;
+  }
+
+  .tag {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-bold leading-none bg-primary/10 text-primary;
+  }
+  .tag-success {
+    @apply bg-emerald-500/10 text-emerald-600;
+  }
+}
